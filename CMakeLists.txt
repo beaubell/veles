@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.10.0)
+
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/")
 
 # HACK: An ugly hack to provide default compilation type.
@@ -16,14 +18,6 @@ if(APPLE)
 endif()
 
 project(VELES C CXX)
-if(WIN32)
-  if(CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "Windows 32-bit is not supported due to performance problems in msgpack")
-  endif()
-  cmake_minimum_required(VERSION 3.10.0)
-else()
-  cmake_minimum_required(VERSION 3.1.0)
-endif()
 
 include("cmake/googletest.cmake")
 include("cmake/qt.cmake")
@@ -96,7 +90,7 @@ set(TEST_DIR ${CMAKE_SOURCE_DIR}/test)
 
 include_directories(${INCLUDE_DIR})
 
-qt5_add_resources(VISUALIZATION_SHADERS ${SRC_DIR}/visualization/shaders/shaders.qrc)
+qt6_add_resources(VISUALIZATION_SHADERS ${SRC_DIR}/visualization/shaders/shaders.qrc)
 
 set(MSGPACK_CPP_FWD_HEADER "${CMAKE_CURRENT_BINARY_DIR}/fwd_models.h")
 set(MSGPACK_CPP_HEADER "${CMAKE_CURRENT_BINARY_DIR}/models.h")
@@ -138,8 +132,8 @@ file(GLOB KAITAI_HEADERS "${INCLUDE_DIR}/kaitai/*.h")
 file(GLOB KAITAI_SOURCES "${SRC_DIR}/kaitai/*.cc")
 
 # Resources
-qt5_add_resources(RESOURCES resources/veles.qrc)
-qt5_wrap_ui(FORMS
+qt6_add_resources(RESOURCES resources/veles.qrc)
+qt6_wrap_ui(FORMS
     ${SRC_DIR}/ui/dialogs/connectiondialog.ui
     ${SRC_DIR}/ui/connectionnotificationwidget.ui
     ${SRC_DIR}/ui/dialogs/createchunkdialog.ui
@@ -350,9 +344,9 @@ add_executable(main_exe
     ${VISUALIZATION_SHADERS}
 )
 
-qt5_use_modules(veles_base Core Gui Widgets Network)
+target_link_libraries(veles_base PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network)
 
-target_link_libraries(main_exe veles_base Qt5::Widgets ${ZLIB_LIBRARIES} ${ADDITIONAL_LINK_LIBRARIES})
+target_link_libraries(main_exe veles_base Qt6::Widgets ${ZLIB_LIBRARIES} ${ADDITIONAL_LINK_LIBRARIES})
 set_target_properties(main_exe PROPERTIES OUTPUT_NAME "veles")
 add_dependencies(main_exe openssl zlib msgpack-c)
 
