@@ -21,6 +21,7 @@
 #include <QLabel>
 #include <QLayoutItem>
 #include <QVBoxLayout>
+#include <QActionGroup>
 
 #include "util/icons.h"
 #include "util/sampling/fake_sampler.h"

@@ -28,8 +28,7 @@ GoToAddressDialog::GoToAddressDialog(QWidget* parent)
   ui_->setupUi(this);
 
   connect(ui_->addrFormat,
-          static_cast<void (QComboBox::*)(const QString&)>(
-              &QComboBox::currentIndexChanged),
+          &QComboBox::currentTextChanged,
           this, &GoToAddressDialog::formatChanged);
 
   formatChanged(ui_->addrFormat->currentText());

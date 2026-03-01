@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <ctime>
 #include <limits>
+#include <algorithm>
 
 #include <QRegularExpression>
 #include <QRegularExpressionValidator>
@@ -104,8 +105,8 @@ ConnectionDialog::ConnectionDialog(QWidget* parent)
             int pos = ui_->server_url_line_edit->cursorPosition();
 
             if (trimmed_text.length() > 0) {
-              pos = std::max(pos - text.indexOf(trimmed_text.at(0)), 0);
-              pos = std::min(pos, trimmed_text.length());
+              pos = std::max(pos - static_cast<int>(text.indexOf(trimmed_text.at(0))), 0);
+              pos = std::min(pos, static_cast<int>(trimmed_text.length()));
             } else {
               pos = 0;
             }

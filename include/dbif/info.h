@@ -20,6 +20,7 @@
 #include <vector>
 
 #include <QString>
+#include <QList>
 
 #include "data/bindata.h"
 #include "data/field.h"

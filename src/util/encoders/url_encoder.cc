@@ -44,7 +44,7 @@ QByteArray UrlEncoder::decode(const QString& str) {
       res += static_cast<unsigned char>(str.mid(i + 1, 2).toInt(nullptr, 16));
       i += 2;
     } else {
-      res += str.at(i);
+      res += str.at(i).toLatin1();
     }
   }
   return res;

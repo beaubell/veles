@@ -1,8 +1,5 @@
 # Qt
-find_package(Qt6Core REQUIRED)
-find_package(Qt6Gui REQUIRED)
-find_package(Qt6Widgets REQUIRED)
-find_package(Qt6Network REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network OpenGL OpenGLWidgets Core5Compat)
 set(CMAKE_AUTOMOC ON)
 set(WIN_DEPLOY_DIR "${CMAKE_CURRENT_BINARY_DIR}/windeployqt_output/")
 set(WINDEPLOYQT_ARGS "--no-translations" "--compiler-runtime" "--angle" "--dir" ${WIN_DEPLOY_DIR})

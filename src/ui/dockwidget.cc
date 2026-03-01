@@ -19,7 +19,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QCursor>
-#include <QDesktopWidget>
+#include <QScreen>
 #include <QLayout>
 #include <QMenu>
 #include <QMenuBar>
@@ -186,11 +186,12 @@ void DockWidget::displayContextMenu(const QPoint& pos) {
 void DockWidget::moveToDesktop() {
   auto action = dynamic_cast<QAction*>(sender());
   if (action != nullptr) {
-    bool ok;
-    int screen = action->data().toInt(&ok);
-    if (ok) {
-      MainWindowWithDetachableDockWidgets::getOrCreateWindowForScreen(screen)
-          ->moveDockWidgetToWindow(this);
+    auto screenName = action->data().toString();
+    QList<QScreen*> screens = QGuiApplication::primaryScreen()->virtualSiblings();
+    for (auto screen: screens) {
+      if (screen->name() == screenName) {
+        MainWindowWithDetachableDockWidgets::getOrCreateWindowForScreen(screen)->moveDockWidgetToWindow(this);
+      }
     }
   }
 }
@@ -229,9 +230,9 @@ void DockWidget::detachToNewTopLevelWindowAndMaximize() {
   if (docks.size() == 1) {
     current_main_window->showMaximized();
   } else {
-    int screen = QApplication::desktop()->screenNumber(this);
+    QScreen *screen = QGuiApplication::primaryScreen();
     auto new_window = new MainWindowWithDetachableDockWidgets;
-    QRect target_geometry = QApplication::desktop()->availableGeometry(screen);
+    QRect target_geometry = screen->geometry();;
     new_window->move(target_geometry.topLeft());
     new_window->resize(1000, 700);
     new_window->showMaximized();
@@ -343,20 +344,22 @@ void DockWidget::timerEvent(QTimerEvent* /*event*/) {
 
 QMenu* DockWidget::createMoveToDesktopMenu() {
   QMenu* menu_move_to_screen = new QMenu(tr("Move to desktop"), context_menu_);
-  int screen_count = QApplication::desktop()->screenCount();
-  for (int screen = 0; screen < screen_count; ++screen) {
+  //int screen_count = QApplication::desktop()->screenCount();
+  QList<QScreen*> screens = QGuiApplication::primaryScreen()->virtualSiblings();
+  int screen_count = screens.count();
+  for (auto screen: screens) {
     bool already_there = false;
 
-    if (QApplication::desktop()->screenNumber(this) == screen) {
+    if (QGuiApplication::primaryScreen() == screen) {
       already_there = true;
     }
 
     auto action = new QAction(
         already_there
-            ? QString("Desktop %1 (it's already there)").arg(screen + 1)
-            : QString("Desktop %1").arg(screen + 1),
+            ? QString("Desktop %1 (it's already there)").arg(screen->name())
+            : QString("Desktop %1").arg(screen->name()),
         menu_move_to_screen);
-    action->setData(screen);
+    action->setData(screen->name());
     action->setEnabled(!already_there);
     connect(action, &QAction::triggered, this, &DockWidget::moveToDesktop);
     menu_move_to_screen->addAction(action);

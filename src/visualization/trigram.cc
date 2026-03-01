@@ -33,6 +33,7 @@
 #include <QSlider>
 #include <QToolButton>
 #include <QWidgetAction>
+#include <QActionGroup>
 
 #include "ui/velesapplication.h"
 #include "util/icons.h"
@@ -283,7 +284,7 @@ void TrigramWidget::prepareOptions(QMainWindow* visualization_window) {
   layout->setStretch(0, 0);
   layout->setStretch(1, 0);
   layout->setStretch(2, 1);
-  layout->setMargin(1);
+  layout->setContentsMargins(1,1,1,1);
   brightness_widget_action->setDefaultWidget(brightness_widget);
   QToolBar* brightness_toolbar = new QToolBar("Brightness", this);
   brightness_toolbar->setMovable(false);

@@ -18,6 +18,8 @@
 
 #include "ui_searchdialog.h"
 
+#include <QRegExp>
+
 namespace veles {
 namespace ui {
 

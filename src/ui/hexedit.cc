@@ -58,7 +58,7 @@ void HexEdit::resetFontCache() {
 }
 
 void HexEdit::recalculateValues() {
-  charWidth_ = fontMetrics().width(QLatin1Char('2'));
+  charWidth_ = fontMetrics().boundingRect('2').width();
   charHeight_ = fontMetrics().height();
 
   verticalByteBorderMargin_ = charHeight_ / 5;
@@ -1273,7 +1273,7 @@ void HexEdit::mouseDoubleClickEvent(QMouseEvent* event) {
   } else if (!newSelectedChunk.isValid()) {
     // if has childrens select first one
     if (dataModel_->hasChildren(selectedChunk())) {
-      newSelectedChunk = selectedChunk().child(0, 0);
+      newSelectedChunk = dataModel_->index(0, 0, selectedChunk());
     } else {
       newSelectedChunk = selectedChunk();
     }

@@ -19,6 +19,7 @@
 #include <cassert>
 
 #include <QSettings>
+#include <QString>
 
 #include "util/settings/theme.h"
 
@@ -31,10 +32,10 @@ QList<QKeySequence> getShortcuts(ShortcutType type) {
   QSettings settings;
   QSettings::SettingsMap shortcuts =
       settings.value("keyboard_shortcuts").toMap();
-  if (shortcuts.contains(QString(type))) {
+  if (shortcuts.contains(QString::number(type))) {
     // This repacking is done instead of directly getting proper type
     // from QVariant because it sometimes silently fails on macOS
-    QList<QVariant> var_list = shortcuts.value(QString(type)).toList();
+    QList<QVariant> var_list = shortcuts.value(QString::number(type)).toList();
     QList<QKeySequence> res_list;
     for (const auto& var : var_list) {
       res_list.append(var.value<QKeySequence>());
@@ -54,7 +55,7 @@ void setShortcuts(ShortcutType type, const QList<QKeySequence>& shortcuts) {
   for (const auto& shrt : shortcuts) {
     list.append(QVariant(shrt));
   }
-  shortcuts_saved[QString(type)] = list;
+  shortcuts_saved[QString::number(type)] = list;
   settings.setValue("keyboard_shortcuts", shortcuts_saved);
 }
 

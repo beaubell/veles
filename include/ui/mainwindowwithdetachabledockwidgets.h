@@ -66,7 +66,7 @@ class MainWindowWithDetachableDockWidgets : public QMainWindow {
   static const std::set<MainWindowWithDetachableDockWidgets*>& getMainWindows();
   static MainWindowWithDetachableDockWidgets* getFirstMainWindow();
   static MainWindowWithDetachableDockWidgets* getOrCreateWindowForScreen(
-      int screen);
+      QScreen* targetScreen);
   static MainWindowWithDetachableDockWidgets* getOwnerOfDockWidget(
       DockWidget* dock_widget);
   static void hideAllRubberBands();

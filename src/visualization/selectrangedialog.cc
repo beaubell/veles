@@ -34,16 +34,10 @@ SelectRangeDialog::SelectRangeDialog(QWidget* parent)
           &SelectRangeDialog::addressChanged);
   connect(ui->end_address_spinbox_, &veles::ui::SpinBox::valueChanged, this,
           &SelectRangeDialog::addressChanged);
-
-  // More overloaded signal bs
-  auto currentIndexChangedPtr =
-      static_cast<void (QComboBox::*)(const QString&)>(
-          &QComboBox::currentIndexChanged);
-
-  connect(ui->start_format_dropdown_, currentIndexChangedPtr,
+  connect(ui->start_format_dropdown_, &QComboBox::currentTextChanged,
           std::bind(&SelectRangeDialog::numberBaseChanged, this,
                     ui->start_address_spinbox_, std::placeholders::_1));
-  connect(ui->end_format_dropdown_, currentIndexChangedPtr,
+  connect(ui->end_format_dropdown_, &QComboBox::currentTextChanged,
           std::bind(&SelectRangeDialog::numberBaseChanged, this,
                     ui->end_address_spinbox_, std::placeholders::_1));
 }

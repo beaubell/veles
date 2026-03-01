@@ -17,7 +17,7 @@
 #include "ui/mainwindowwithdetachabledockwidgets.h"
 
 #include <QApplication>
-#include <QDesktopWidget>
+#include <QScreen>
 #include <QLayout>
 #include <QTabBar>
 
@@ -379,20 +379,20 @@ MainWindowWithDetachableDockWidgets::getFirstMainWindow() {
 }
 
 MainWindowWithDetachableDockWidgets*
-MainWindowWithDetachableDockWidgets::getOrCreateWindowForScreen(int screen) {
-  if (screen >= QApplication::desktop()->screenCount()) {
+MainWindowWithDetachableDockWidgets::getOrCreateWindowForScreen(QScreen* targetScreen) {
+  QList<QScreen*> screens = QGuiApplication::primaryScreen()->virtualSiblings();
+  if (!screens.contains(targetScreen)) {
     return nullptr;
   }
 
   for (auto window : MainWindowWithDetachableDockWidgets::getMainWindows()) {
-    int wnd_screen = QApplication::desktop()->screenNumber(window);
-    if (wnd_screen == screen) {
+    if (window->screen() == targetScreen) {
       return window;
     }
   }
 
   auto new_window = new MainWindowWithDetachableDockWidgets;
-  QRect target_geometry = QApplication::desktop()->availableGeometry(screen);
+  QRect target_geometry = targetScreen->availableGeometry();
   new_window->move(target_geometry.topLeft());
   new_window->resize(1000, 700);
   new_window->showMaximized();

@@ -344,7 +344,7 @@ add_executable(main_exe
     ${VISUALIZATION_SHADERS}
 )
 
-target_link_libraries(veles_base PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network)
+target_link_libraries(veles_base PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Core5Compat)
 
 target_link_libraries(main_exe veles_base Qt6::Widgets ${ZLIB_LIBRARIES} ${ADDITIONAL_LINK_LIBRARIES})
 set_target_properties(main_exe PROPERTIES OUTPUT_NAME "veles")

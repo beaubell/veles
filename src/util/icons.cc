@@ -27,7 +27,7 @@ namespace util {
 QIcon getColoredIcon(const QString& path, const QColor& color,
                      bool black_on_transparent) {
   QPixmap pixmap(path);
-  QPixmap mask;
+  QBitmap mask;
   if (qGray(color.rgb()) < k_white_threshold) {
     if (black_on_transparent) {
       return QIcon(pixmap);
