@@ -46,7 +46,7 @@ args = parser.parse_args()
 logging.basicConfig(level=logging.getLevelName(args.log_level))
 
 logging.info('Świtezianka server is starting up...')
-loop = asyncio.get_event_loop()
+loop = asyncio.new_event_loop()
 logging.info('Opening database...')
 conn = AsyncLocalConnection(loop, args.database)
 logging.info('Loading plugins...')
